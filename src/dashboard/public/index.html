@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ready Set Claude — 대시보드</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">🚀 <span>Ready Set Claude</span></div>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-tab="dashboard">대시보드</button>
+      <button class="tab" data-tab="catalog">카탈로그</button>
+      <button class="tab" data-tab="versions">버전 관리</button>
+    </nav>
+    <div class="header-right">
+      <span class="version-badge">v0.1.0</span>
+    </div>
+  </header>
+
+  <!-- Dashboard Tab -->
+  <main id="tab-dashboard" class="tab-content active">
+    <div class="dashboard-grid">
+      <!-- Health Gauge -->
+      <div class="card card-gauge">
+        <h3>설정 건강도</h3>
+        <div class="gauge-container">
+          <svg class="gauge" viewBox="0 0 120 120">
+            <circle class="gauge-bg" cx="60" cy="60" r="50" />
+            <circle class="gauge-fill" cx="60" cy="60" r="50" id="gauge-fill" />
+            <text class="gauge-text" x="60" y="55" id="gauge-score">--</text>
+            <text class="gauge-label" x="60" y="72">/ 100</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Status Grid -->
+      <div class="card card-status">
+        <h3>설정 현황</h3>
+        <div id="status-grid" class="status-grid">
+          <div class="status-loading">로딩 중...</div>
+        </div>
+      </div>
+
+      <!-- Active MCP -->
+      <div class="card card-mcp">
+        <h3>활성 MCP 서버</h3>
+        <div id="mcp-badges" class="badge-container">
+          <span class="badge-empty">없음</span>
+        </div>
+      </div>
+
+      <!-- Suggestions -->
+      <div class="card card-suggestions">
+        <h3>최적화 제안</h3>
+        <div id="suggestions-list" class="suggestions-list">
+          <div class="status-loading">분석 중...</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Catalog Tab -->
+  <main id="tab-catalog" class="tab-content">
+    <div class="catalog-header">
+      <div class="catalog-filters">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="skill">Skills</button>
+        <button class="filter-btn" data-filter="mcp">MCP</button>
+        <button class="filter-btn" data-filter="repo">Repos</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="catalog-search" placeholder="🔍 검색..." />
+      </div>
+    </div>
+    <div id="catalog-grid" class="catalog-grid"></div>
+  </main>
+
+  <!-- Versions Tab -->
+  <main id="tab-versions" class="tab-content">
+    <div class="versions-header">
+      <h2>💾 설정 버전 관리</h2>
+      <button id="save-version-btn" class="btn btn-primary">+ 새 스냅샷 저장</button>
+    </div>
+    <div id="versions-list" class="versions-list"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

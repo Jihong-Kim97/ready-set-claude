@@ -1,0 +1,45 @@
+{
+  "name": "ready-set-claude",
+  "version": "0.1.0",
+  "description": "Claude Code 최적화 + 자동 최신화 CLI & 대시보드 도구",
+  "type": "module",
+  "bin": {
+    "rsc": "./dist/cli/index.js",
+    "ready-set-claude": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node -e \"const fs=require('fs');const p=require('path');function c(s,d){fs.mkdirSync(d,{recursive:true});fs.readdirSync(s).forEach(f=>{const sp=p.join(s,f),dp=p.join(d,f);fs.statSync(sp).isDirectory()?c(sp,dp):fs.copyFileSync(sp,dp)});}c('src/dashboard/public','dist/dashboard/public')\"" ,
+    "dev": "tsc --watch",
+    "start": "node dist/cli/index.js",
+    "test": "vitest",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "cli",
+    "optimizer",
+    "settings",
+    "productivity"
+  ],
+  "author": "KimJihong",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "inquirer": "^9.3.0",
+    "js-yaml": "^4.1.0",
+    "node-cron": "^3.0.3"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.7",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^20.14.0",
+    "@types/node-cron": "^3.0.11",
+    "typescript": "^5.5.0",
+    "vitest": "^1.6.0"
+  }
+}
